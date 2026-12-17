@@ -1,0 +1,4 @@
+interface:
+  display_name: "缺陷定位与交付验收"
+  short_description: "软件缺陷复现、修复后复验、GitHub PR 或 CI 失败定位、多角色集成交付。单纯代码解释或日常进度询问不触发。"
+  default_prompt: "用 $delivery-check 复现这个问题并核对修复后的证据。"

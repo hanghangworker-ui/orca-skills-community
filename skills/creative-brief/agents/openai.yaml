@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌与多素材统筹"
+  short_description: "产品推广、品牌视觉或多尺寸海报需一套统一的文案和素材规格，包含创意方向、出图与交付检查。单项出图走图像工具。"
+  default_prompt: "用 $creative-brief 把同一个产品活动拆成封面、海报和短视频首帧，统一素材和文案。"

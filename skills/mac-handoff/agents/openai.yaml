@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mac 项目接续"
+  short_description: "核对 macOS 工作区、Git 基线、路径和文件证据，安全接手或回报 Windows"
+  default_prompt: "用 $mac-handoff 核对这次移交的版本和可写范围，按要求交回结果。"

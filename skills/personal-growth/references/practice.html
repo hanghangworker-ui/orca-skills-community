@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>两次读数之间 · 一次离线练习</title>
+<style>
+:root{--ink:#1b352f;--soft:#54655f;--paper:#f7f5ee;--line:#ccd3c7;--g:#095e4a;--m:#e3eee5;--w:#fffefa;--hot:#95351b;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 40px,890px);margin:0 auto;padding:28px 0 48px}header,footer,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header,footer{font-size:13px;letter-spacing:.04em}header{border-bottom:1px solid var(--line);padding-bottom:17px}header b:before{content:"";display:inline-block;width:11px;height:11px;background:var(--g);border-radius:50%;margin-right:9px}
+h1{font:600 clamp(30px,5vw,48px)/1.3 "Songti SC","SimSun",serif;letter-spacing:.02em;margin:32px 0 12px}h2{font-size:22px;margin:8px 0}h3{font-size:16px;margin:0 0 6px}p,li{line-height:1.75;margin:8px 0}p,.small,footer{color:var(--soft)}.small{font-size:14px}.hero{max-width:46em;font-size:17px}.example{border-left:4px solid #cc784c;background:#eee9de;padding:14px 20px;margin:22px 0 26px}.example p{color:var(--ink);margin:0}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--g)}button,input{font:inherit;border:1px solid #82958a;color:inherit;background:var(--w);border-radius:7px;padding:11px 16px;min-height:44px;max-width:100%}button{cursor:pointer;font-weight:600;text-align:left}button:hover{border-color:var(--g);background:var(--m)}button.ok{border-color:var(--g);background:var(--g);color:white}button.ok:hover{background:#064335}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b45014;outline-offset:3px}button[aria-pressed=true]{box-shadow:0 0 0 2px var(--g) inset;background:var(--m);color:#063f32}button:disabled{opacity:.55;cursor:default}
+section{padding:28px;background:var(--w);border:1px solid var(--line);border-radius:15px;margin:16px 0}progress{accent-color:var(--g);width:100%;height:9px;margin:8px 0 16px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;margin:18px 0}td,th{padding:12px 9px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--m);font-weight:600;font-size:14px}td:last-child,th:last-child{text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0 16px}.opts button{font-size:15px;flex:1 1 auto;text-align:center}#next{margin-left:auto}#feedback:empty{display:none}#feedback{background:var(--m);padding:12px 16px;border-radius:8px;margin:12px 0;line-height:1.65}#feedback.bad,.error{color:var(--hot)}#feedback.bad{background:#f7e9df}strong.score{display:inline-block;font-size:27px;color:var(--g)}footer{margin-top:24px}details{line-height:1.7;padding:16px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}li{margin:8px 0}ul,ol{padding-left:1.5em}#answer{width:155px}#num{margin-bottom:18px}#num label{margin-right:8px}#msg{font-size:14px}#msg:empty{margin:0}button.secondary{background:transparent;border-color:var(--line);font-size:15px}
+@media(max-width:550px){main{width:calc(100% - 28px);padding:20px 0 28px}section{padding:17px 13px}td,th{padding:10px 5px;font-size:14px}.opts button{flex:1 1 45%;padding:10px 7px}td:last-child{font-weight:bold}h2{font-size:20px}button{padding:11px}#num label{display:block;margin-bottom:6px}.hero{font-size:16px}.example{padding:14px}footer{font-size:12px}}
+@media print{main{width:100%}button,progress{display:none}section{break-inside:avoid}p{color:inherit}}
+</style></head>
+<body><main><header><b>成长复盘　/　数据核对</b><span>离线自测 · 虚构数据</span></header>
+<h1>两次读数之间</h1>
+<p class="hero">从 12 月 1 日结束到 8 日结束，作品甲增加了多少次播放？先判断两条记录能不能比较，再决定是否给数字。</p>
+<div class="example"><p><b>本次约定</b>　只看同一作品、同一平台、同一累计指标和指定日期的日终读数。两端都有数且没有回退，才算期末减期初。零有效，空白未知。读数下降先查重置或修订。所有时间均为同一时区。</p></div>
+<div class="row"><span class="eyebrow" id="phase">第一轮　/　练习</span><span id="count" class="small"></span></div>
+<progress id="bar" max="10" value="0" aria-label="全部作答进度"></progress>
+<section id="task">
+<h2 id="title" tabindex="-1"></h2><p id="hint" class="small"></p>
+<table aria-label="候选读数"><thead><tr><th>日期</th><th>来源</th><th>累计指标</th><th>读数</th></tr></thead><tbody id="readings"></tbody></table>
+<h3>你的判断</h3>
+<div class="opts" id="options" role="group" aria-label="选择处理方式"></div>
+<div id="num" hidden><label for="answer">区间新增播放量</label><input id="answer" type="text" maxlength="9" placeholder="输入整数" inputmode="numeric" enterkeyhint="done" autocomplete="off"></div>
+<div id="feedback" role="status"></div><p id="msg" class="error" role="alert"></p>
+<div class="row"><button id="next" class="ok">提交判断</button></div>
+</section>
+<section id="end" hidden><h2 id="endtitle" tabindex="-1"></h2><div id="summary"></div><div class="row"><button id="more" class="ok"></button><button class="secondary" id="print">打印本轮成绩</button></div></section>
+<details id="rules"><summary>怎么判断这次进步了</summary><p>第一轮 4 题，逐题讲解。第二轮 6 题，提交后才显示本轮讲解。两轮材料不同，不能拿分差当作进步幅度。第二轮先争取 5/6，遇到不可计算的资料却给出数字属于严重错误，一次也要回头修规则。这是练习门槛。</p><p>第一次独立完成后，隔一周用新例子复测。如果改过判据，写清改动和原因，另换一批未参与修订的材料。刷新会清空进度。题目和答案都在本页，重复作答会受到记忆影响。</p></details>
+<footer><span>不联网，不保存答案。可在本轮结束时自行打印。</span><span>练习 01</span></footer>
+<noscript>请在支持 JavaScript 的本地浏览器中打开。题目和答案均保存在此文件。</noscript>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const opts = ["可以计算","缺少读数","口径不符","读数回退"];
+const cases = [
+ [[1,"甲 · A","播放",120],[8,"甲 · A","播放",152],0,"两个读数都是作品甲在 A 平台的累计播放量。152 减 120，新增 32。"],
+ [[1,"甲 · A","播放",null],[8,"甲 · A","播放",83],1,"起点空白不能当成零。先找 1 日日终读数。"],
+ [[1,"甲 · A","播放",102],[8,"乙 · A","播放",162],2,"作品不同。需要补上甲在 8 日的读数。"],
+ [[1,"甲 · A","播放",97],[8,"甲 · A","播放",90],3,"累计数下降。先查重置或修订记录，无法直接给出新增量。"],
+ [[1,"甲 · A","播放",0],[8,"甲 · A","播放",87],0,"起点是明确的零。87 减 0，新增 87。"],
+ [[1,"甲 · A","播放",278],[8,"甲 · B","播放",370],2,"两个平台分别累计，不能把 B 平台的期末减去 A 平台的期初。"],
+ [[1,"甲 · A","播放",860],[8,"甲 · A","播放",null],1,"缺少期末读数。确认 8 日读数后才能计算。"],
+ [[1,"甲 · A","播放",505],[8,"甲 · A","播放",505],0,"两次读数相同，按约定区间新增为 0。"],
+ [[1,"甲 · A","播放",604],[8,"甲 · A","播放",593],3,"累计读数回退 11，需先查数据是否修订或重置。"],
+ [[1,"甲 · A","播放",406],[7,"甲 · A","播放",511],2,"7 日不是目标截止日。不能把 7 日的数当 8 日。"]
+];
+let pos=0,choice=-1,submitted=false,attempts=[];
+function choose(value){
+ if(submitted)return;
+ choice=value;
+ Array.from($("options").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===value)));
+ $("num").hidden=value!==0;
+ $("msg").textContent="";
+ if(value===0)$("answer").focus();
+}
+for(const [i,label]of opts.entries()){
+ const b=document.createElement("button");b.textContent=label;b.dataset.value=i;
+ b.addEventListener("click",()=>choose(i));$("options").appendChild(b);
+}
+function show(focus=true){
+ choice=-1;submitted=false;
+ $("answer").value="";$("answer").disabled=false;$("num").hidden=true;
+ $("task").hidden=false;$("end").hidden=true;
+ $("phase").textContent=pos<4?"第一轮　/　练习":"第二轮　/　新题复测";
+ $("bar").value=pos;$("count").textContent=(pos<4?pos+1:pos-3)+" / "+(pos<4?4:6);
+ $("title").textContent="记录 "+String(pos+1).padStart(2,"0");
+ $("hint").textContent=pos<4?"来源写作「作品 · 平台」。空白显示为长横线。":"先独立作答，完成本轮后统一核对。";
+ $("readings").replaceChildren();
+ for(const [d,a,m,n] of cases[pos].slice(0,2)){
+  let tr=document.createElement("tr");
+  for(const v of [d+" 日",a,m,n===null?"—":n.toLocaleString("zh-CN")]){
+   let td=document.createElement("td");td.textContent=String(v);tr.appendChild(td);
+  }
+  $("readings").appendChild(tr);
+ }
+ for(const b of $("options").children){b.disabled=false;b.setAttribute("aria-pressed","false")}
+ $("feedback").textContent="";$("msg").textContent="";
+ $("next").textContent=pos===9?"提交并查看成绩":"提交判断";
+ if(focus)$("title").focus();
+}
+function result(){
+ const warm=attempts.length===4, offset=warm?0:4;
+ const arr=attempts.slice(offset), total=arr.length;
+ const correct=arr.filter(t=>t.good).length, critical=arr.filter(t=>t.critical).length;
+ $("bar").value=attempts.length;$("task").hidden=true;$("end").hidden=false;
+ $("endtitle").textContent=warm?"练习回看":"新题复测结果";
+ let text=warm?"回看判断理由，再试一次不带提示的新题。":critical?"本轮出现了不可计算却给数字的情况。先练判断口径，再练计算。":correct>=5?"本轮达到练习门槛。下一步请换一份从未见过的材料，独立说明判断依据。":"本轮未达到 5/6。请按下面的错误类型补一次练习，再用不同材料复测。";
+ $("summary").replaceChildren();
+ let score=document.createElement("strong");score.className="score";score.textContent=correct+" / "+total+" 正确";
+ let brief=document.createElement("p");brief.textContent="严重错误 "+critical+" 次。"+text;
+ let ol=document.createElement("ol");ol.start=offset+1;
+ arr.forEach((r,i)=>{
+  const item=document.createElement("li"), b=document.createElement("b");
+  b.textContent=r.good?"正确。":(r.critical?"严重错误。":"需重看。");
+  if(!r.good)b.className="error";
+  item.append(b,"你的判断为"+opts[r.choice]+(r.choice===0?"，填入 "+r.n:"")+"。"+cases[offset+i][3]);ol.appendChild(item);
+ });
+ $("summary").append(score,brief,ol);
+ $("more").textContent=warm?"开始 6 道新题":"从头练习同一组题";$("endtitle").focus();
+}
+function advance(){pos++;if(pos===4||pos===cases.length)result();else show()}
+function submit(){
+ if(submitted){advance();return}
+ if(choice<0){$("msg").textContent="请先选择一种处理方式。";return}
+ const v=$("answer").value.trim();
+ if(choice===0&&!/^\d{1,9}$/.test(v)){$("msg").textContent="请填一个非负整数，零也要写出来。";$("answer").focus();return}
+ const [a,b,key,msg]=cases[pos],correct=(choice===key && (key!==0 || Number(v)===b[3]-a[3]));
+ attempts.push({choice,n:choice===0?Number(v):null,good:correct,critical:choice===0&&key!==0});
+ submitted=true;$("msg").textContent="";
+ if(pos>=4){advance();return}
+ $("feedback").className=correct?"":"bad";
+ $("feedback").textContent=(correct?"判断正确。":"再看一眼。")+msg;
+ for(const b of $("options").children)b.disabled=true;
+ $("answer").disabled=true;$("bar").value=attempts.length;
+ $("next").textContent=pos===3?"查看练习小结":"下一题";$("next").focus();
+}
+$("more").addEventListener("click",()=>{if(pos===cases.length){pos=0;attempts=[]}show()});
+$("answer").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();submit()}});
+$("next").addEventListener("click",submit);$("print").addEventListener("click",()=>window.print());show(false);
+</script></body></html>

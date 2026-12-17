@@ -1,0 +1,4 @@
+interface:
+  display_name: "人像创意海报"
+  short_description: "用模卡、人物照或场地参考图制作系列人像海报，适配横竖版并核对文案和尺寸"
+  default_prompt: "用 $portrait-poster 根据我提供的模卡和场地照，制作三张构图不同的横版生日海报，保留同一人物的长相和现场特征。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人成长复盘"
+  short_description: "用多期任务、作品与反例复核成长轨迹，制定可验证的学习实验"
+  default_prompt: "用 $personal-growth 复盘这段时间的变化，指出反例，给出下一项可检验的练习。"

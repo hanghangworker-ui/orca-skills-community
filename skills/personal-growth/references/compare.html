@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>两种做法，十次对照 · 个人成长复测表</title>
+<style>
+:root{--ink:#1b352f;--soft:#54655f;--paper:#f7f5ee;--line:#ccd3c7;--g:#095e4a;--m:#e3eee5;--w:#fffefa;--hot:#95351b;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px}
+*{box-sizing:border-box}body{margin:0}main{width:min(100% - 40px,890px);margin:0 auto;padding:28px 0 48px}header,footer,.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}header,footer{font-size:13px;letter-spacing:.04em}header{border-bottom:1px solid var(--line);padding-bottom:17px}header b:before{content:"";display:inline-block;width:11px;height:11px;background:var(--g);border-radius:50%;margin-right:9px}
+h1{font:600 clamp(30px,5vw,48px)/1.3 "Songti SC","SimSun",serif;letter-spacing:.02em;margin:32px 0 12px}h2{font-size:22px;margin:8px 0}h3{font-size:16px;margin:0 0 6px}p,li{line-height:1.75;margin:8px 0}p,.small,footer{color:var(--soft)}.small{font-size:14px}.hero{max-width:46em;font-size:17px}.example{border-left:4px solid #cc784c;background:#eee9de;padding:14px 20px;margin:22px 0 26px}.example p{color:var(--ink);margin:0}.eyebrow{font-size:13px;font-weight:700;letter-spacing:.09em;color:var(--g)}button,input{font:inherit;border:1px solid #82958a;color:inherit;background:var(--w);border-radius:7px;padding:11px 16px;min-height:44px;max-width:100%}button{cursor:pointer;font-weight:600;text-align:left}button:hover{border-color:var(--g);background:var(--m)}button.ok{border-color:var(--g);background:var(--g);color:white}button.ok:hover{background:#064335}button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #b45014;outline-offset:3px}button[aria-pressed=true]{box-shadow:0 0 0 2px var(--g) inset;background:var(--m);color:#063f32}button:disabled{opacity:.55;cursor:default}
+section{padding:28px;background:var(--w);border:1px solid var(--line);border-radius:15px;margin:16px 0}progress{accent-color:var(--g);width:100%;height:9px;margin:8px 0 16px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;margin:18px 0}td,th{padding:12px 9px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{background:var(--m);font-weight:600;font-size:14px}td:last-child,th:last-child{text-align:right}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0 16px}.opts button{font-size:15px;flex:1 1 auto;text-align:center}#next{margin-left:auto}#feedback:empty{display:none}#feedback{background:var(--m);padding:12px 16px;border-radius:8px;margin:12px 0;line-height:1.65}#feedback.bad,.error{color:var(--hot)}#feedback.bad{background:#f7e9df}strong.score{display:inline-block;font-size:27px;color:var(--g)}footer{margin-top:24px}details{line-height:1.7;padding:16px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}li{margin:8px 0}ul,ol{padding-left:1.5em}#answer{width:155px}#num{margin-bottom:18px}#num label{margin-right:8px}#msg{font-size:14px}#msg:empty{margin:0}button.secondary{background:transparent;border-color:var(--line);font-size:15px}
+@media(max-width:550px){main{width:calc(100% - 28px);padding:20px 0 28px}section{padding:17px 13px}td,th{padding:10px 5px;font-size:14px}.opts button{flex:1 1 45%;padding:10px 7px}td:last-child{font-weight:bold}h2{font-size:20px}button{padding:11px}#num label{display:block;margin-bottom:6px}.hero{font-size:16px}.example{padding:14px}footer{font-size:12px}}
+@media print{main{width:100%}button,progress{display:none}section{break-inside:avoid}p{color:inherit}}
+
+main{width:min(100% - 36px,1040px)}
+form{margin:20px 0}#rows{display:grid;gap:9px}
+#notice{position:sticky;top:8px;background:#fff0e7;border:1px solid var(--hot);color:var(--hot);padding:12px 14px;border-radius:8px;z-index:1;margin-bottom:10px;font-size:15px}
+.case,.labels{display:grid;grid-template-columns:60px 1fr 1fr;gap:12px;align-items:center}
+.case{background:var(--w);border-radius:9px;padding:13px;border:1px solid var(--line)}.labels{padding:0 14px 10px;font-size:14px;font-weight:600;color:var(--soft)}
+.pair{display:grid;grid-template-columns:minmax(7em,1fr) minmax(80px, .9fr);gap:8px;align-items:center}
+select,input{width:100%;height:44px;padding:9px;border:1px solid #9baba2;border-radius:6px;font:inherit;color:var(--ink);background:white;min-width:0}
+select:invalid{color:var(--soft)}input:invalid:not(:placeholder-shown){border:2px solid var(--hot)}
+.pair span{display:none}.num{font-size:16px;font-variant-numeric:tabular-nums;color:var(--g);font-weight:650}.num small{font-weight:400;font-size:12px;display:block;color:var(--soft)}
+#summary{padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--g);border-radius:9px;background:var(--w);margin:18px 0}#summary.bad{border-left-color:var(--hot)}#summary.bad h2{color:var(--hot)}
+#summary p{margin-bottom:0}#result{font-size:18px;font-weight:600}#numbers{font-variant-numeric:tabular-nums}.soft{font-size:14px}#mainheading{margin-top:28px}
+@media(max-width:740px){.labels{display:none}.case{grid-template-columns:45px 1fr;gap:9px}.case>.num{grid-row:span 2}.pair{grid-template-columns:3em 1fr minmax(68px,.85fr)}.pair span{display:block;font-size:14px}.num small{font-size:11px}}
+@media(max-width:470px){.case{grid-template-columns:1fr}.case>.num{grid-row:auto;display:flex;align-items:center;gap:10px}.pair{grid-template-columns:42px minmax(105px,1fr) minmax(60px,.75fr);gap:6px}select,input{font-size:15px;padding:6px}main{width:calc(100% - 24px)}#summary{padding:14px}h1{font-size:28px}}
+@media print{.case{padding:4px}.pair select,.pair input{height:auto;font:12px sans-serif;padding:2px}#rows{gap:2px}.case,.labels{grid-template-columns:64px 1fr 1fr;break-inside:avoid}.case>.num{grid-row:auto}.pair{grid-template-columns:1fr 1fr}.labels{display:grid}.pair span{display:none}#summary{break-inside:avoid}.example,details,footer,button{display:none}h1{font-size:24px;margin:0}p,.soft{font-size:12px}}
+</style></head>
+<body><main><header><b>成长复盘　/　工作流对照</b><span>本机填写 · 可打印</span></header>
+<h1 id="mainheading">两种做法，十次对照</h1>
+<p class="hero">选一件每周重复的事。准备 10 个没拿来改规则的任务，先定标准答案和严重错误。每题分别用现有做法 A 和试验做法 B，奇数题先做 A，偶数题先做 B。</p>
+<div class="example"><p><b>练习门槛</b>　B 独立通过至少 9 题且不低于 A，严重错误为零，完整用时的中位数至少下降 20%。这是进入小范围再试的建议条件。十次练习无法证明普遍有效。</p></div>
+<details><summary>怎样记录才公平</summary><ul>
+<li>每题用同样的材料和限制。独立完成且结果正确才记为“独立通过”。需提示、返工后仍错误或无法完成，记为“未独立通过”。缺证据就下结论、对象错配或越权等按事先约定记“严重错误”。</li>
+<li>时间从拿到任务到核对结束，含等待和返工。失败也计时，超时时两边按同一预设上限填写。秒数写正整数。若同一人重复做题，第二次可能占记忆优势。尽量让另一人独立核验，隐藏方法名称。</li>
+<li>遇到严重错误时暂停有问题的做法。原题用来复现和修正，再换一组新题。不要重写这轮成绩。记录只留编号、结果、用时，不要输入客户或业务材料。</li>
+</ul></details>
+<form autocomplete="off" onsubmit="return false">
+<div class="labels"><span>顺序</span><span>A　现有做法 · 结果 / 秒</span><span>B　试验做法 · 结果 / 秒</span></div>
+<div id="notice" hidden role="alert">已记录严重错误。先暂停有问题的做法，保留本轮记录并复核。</div><div id="rows"></div>
+<div role="status" id="summary" aria-live="polite"><div class="eyebrow" id="progress"></div><h2 id="result"></h2><p id="numbers"></p><p id="detail" class="soft"></p></div>
+<div class="row"><p class="soft">关闭或刷新即清空。请先打印保留结果。</p><button type="button" class="ok" id="print">打印复测表</button></div>
+</form>
+<footer><span>所有计算在浏览器内完成，不联网。</span><span>复测表 01</span></footer>
+<noscript>请用支持 JavaScript 的浏览器打开。</noscript></main><script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const grid=byId("rows");
+function pair(i,tag){
+ let div=document.createElement("div"); div.className="pair";
+ const name="第 "+i+" 题 "+tag+" ";
+ const label=document.createElement("span");label.textContent=tag;
+ const select=document.createElement("select");select.id=tag+i;select.required=true;
+ select.setAttribute("aria-label",name+"结果");
+ for(const [v,txt]of [["","选结果"],["pass","独立通过"],["fail","未独立通过"],["critical","严重错误"]])select.add(new Option(txt,v));
+ const input=document.createElement("input");input.placeholder="秒数";input.id="s"+tag+i;
+ input.setAttribute("aria-label",name+"用时秒数");input.inputMode="numeric";input.type="text";
+ input.maxLength=8;input.pattern="[1-9][0-9]{0,7}";input.required=true;
+ div.append(label,select,input);return div;
+}
+for(let i=1;i<=10;i++){
+ const row=document.createElement("div");row.className="case";
+ const mark=document.createElement("div");mark.className="num";mark.textContent=String(i).padStart(2,"0");
+ const note=document.createElement("small");note.textContent=i%2?"先 A":"先 B";mark.appendChild(note);
+ row.append(mark,pair(i,"A"),pair(i,"B"));grid.appendChild(row);
+}
+function median(seq){let s=seq.slice().sort((a,b)=>a-b);return (s[4]+s[5])/2}
+function compute(){
+ let count=0,miss=[],invalid=false;
+ let A={score:0,critical:0,s:[]},B={score:0,critical:0,s:[]};
+ for(let i=1;i<=10;i++){
+  let full=true;
+  for(const [tag,data]of [["A",A],["B",B]]){
+   const status=byId(tag+i).value,field=byId("s"+tag+i);
+   if(status==="pass")data.score++;
+   if(status==="critical")data.critical++;
+   if(field.value&&!field.validity.valid)invalid=true;
+   if(!status||!field.validity.valid){full=false;continue}
+   data.s.push(Number(field.value));
+  }
+  if(full)count++;else miss.push(i);
+ }
+ byId("progress").textContent="已填完整 "+count+" / 10 题";
+ const stop=A.critical+B.critical>0;
+ byId("notice").hidden=!stop;
+ const heading=byId("result");
+ byId("summary").classList.toggle("bad",stop||invalid);
+ heading.textContent=stop?"出现严重错误，先暂停有问题的做法":invalid?"秒数请填写不带前导零的正整数":"补齐两组结果和时间后再比较";
+ byId("numbers").textContent="严重错误　A "+A.critical+" 次，B "+B.critical+" 次";
+ byId("detail").textContent=invalid?"秒数必须为 1 到 8 位正整数。":"待补题号　"+miss.join("、");
+ if(count!==10)return;
+ const a=median(A.s),b=median(B.s);
+ const pct=(a-b)/a*100;
+ const speed=a===b?"两组中位数相同":pct>0&&b*5>a*4&&pct>=19.95?"缩短近 20%，尚未达标":(pct>0?"缩短 ":"增加 ")+(Math.abs(pct)<0.05?"不足 0.1":Math.abs(pct).toFixed(1))+"%";
+ byId("numbers").textContent+="。独立通过　A "+A.score+"/10，B "+B.score+"/10。";
+ byId("detail").textContent="完整耗时中位数　A "+a+" 秒，B "+b+" 秒。"+speed+"。判断使用未舍入值。";
+ if(stop)return;
+ heading.textContent=B.score<9||B.score<A.score?"独立完成质量未达标，先检查失败题":b*5>a*4?"质量达标，用时改善未到 20%":"达到本轮门槛，可以换人或换材料再验证";
+}
+grid.addEventListener("input",compute);
+grid.addEventListener("change",compute);
+byId("print").addEventListener("click",()=>window.print());
+compute();
+</script></body></html>

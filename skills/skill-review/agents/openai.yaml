@@ -1,0 +1,4 @@
+interface:
+  display_name: "技能复盘与对照测试"
+  short_description: "从任务纠正提炼可复用判断，用正反例复验，明确下次的触发条件和验证办法。"
+  default_prompt: "用 $skill-review 从这次纠正中提炼一个下次能用的判断，给出适用条件、反例和验收办法。"

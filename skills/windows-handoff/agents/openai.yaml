@@ -1,0 +1,4 @@
+interface:
+  display_name: "Windows 项目接续"
+  short_description: "保存和核验本机任务进度、交接修改权，按真实失败案例改进工作流"
+  default_prompt: "用 $windows-handoff 核对这个项目的进度并继续已授权的工作。"

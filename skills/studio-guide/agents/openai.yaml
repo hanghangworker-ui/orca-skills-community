@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人工作室"
+  short_description: "多领域任务需要组合角色、确定步骤、选择技能或查询共建库的角色分工时用。单一明确需求直接调用对应技能。"
+  default_prompt: "用 $studio-guide 这项工作涉及几种角色，帮我选最少的技能并交付最终结果。"

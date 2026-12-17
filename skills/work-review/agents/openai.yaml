@@ -1,0 +1,4 @@
+interface:
+  display_name: "收工验收"
+  short_description: "合并最近两天的多项目交付与遗留阻塞，先看最多三件需要你决定的事。"
+  default_prompt: "使用 $work-review 帮我收工，核对指定项目最近 48 小时的交付和未解决的阻塞，标出版本和证据。"

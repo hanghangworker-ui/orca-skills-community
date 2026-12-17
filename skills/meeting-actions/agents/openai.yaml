@@ -1,0 +1,4 @@
+interface:
+  display_name: "会议与跟进"
+  short_description: "把会议、访谈、客户沟通或多段录音转成决策记录、行动清单和对外跟进草稿。仅转录时走转写工具。"
+  default_prompt: "用 $meeting-actions 整理会议决策、行动项和跟进草稿。"

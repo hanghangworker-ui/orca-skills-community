@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人日程与出行"
+  short_description: "规划多约束行程、出差、家庭安排或个人周计划，协调地点、时间、预算和备选活动。单个提醒或查天气走相应工具。"
+  default_prompt: "用 $life-planner 在我的日程和预算内安排一天行程。"

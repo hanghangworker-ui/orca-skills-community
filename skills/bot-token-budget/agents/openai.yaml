@@ -1,0 +1,4 @@
+interface:
+  display_name: "多智能体协作省 Token"
+  short_description: "区分静默通知和实际派单，限制群聊轮次、上下文与重复唤醒"
+  default_prompt: "用 $bot-token-budget 检查这条 Bot 消息是否需要唤醒，给出最短可用草稿和停止条件，先不发送。"

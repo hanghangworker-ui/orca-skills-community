@@ -1,0 +1,4 @@
+interface:
+  display_name: "办公成套交付"
+  short_description: "同一份原始资料需要配套的 Word、Excel、PPT 或 PDF，或需要跨文件数字和版本一致性检查"
+  default_prompt: "用 $office-delivery 把这组经营数据整理成一页简报和汇报用表格，核对每个关键数字。"

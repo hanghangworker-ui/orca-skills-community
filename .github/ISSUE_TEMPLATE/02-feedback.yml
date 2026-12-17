@@ -1,0 +1,31 @@
+name: 报告问题或补一条反例
+description: 帮一个已有技能少犯一次错误。
+title: "[反馈] "
+body:
+  - type: markdown
+    attributes:
+      value: 这是公开页面。不要提交原始日志、私人材料或安全问题的利用细节。
+  - type: input
+    id: skill
+    attributes:
+      label: 技能名或仓库内的文件路径
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: 怎样用虚构材料重现？
+      placeholder: 例如新版刚派出，旧版的验收消息后到。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 实际结果与期望结果
+      placeholder: 实际把新版当成已确认。应保留旧版确认，并把新版标作已派出。
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议补哪条判断？（选填）

@@ -1,0 +1,4 @@
+interface:
+  display_name: "GitHub 开源实物选型与交付"
+  short_description: "核查开源实物的可改性、授权和成本，生成评审 PDF 与可验证源码包"
+  default_prompt: "用 $github-product-scout 从 GitHub 筛选适合线下亲子课的开源实物，比较改造条件、许可和按套成本，列出优先打样款。"

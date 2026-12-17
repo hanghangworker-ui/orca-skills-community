@@ -1,0 +1,4 @@
+interface:
+  display_name: "经营数据复盘"
+  short_description: "经营周报、内容转化漏斗、渠道对比、销量或成本异动归因。需要从指标形成行动建议时用，单纯改表格走电子表格工具。"
+  default_prompt: "用 $business-review 分析这期漏斗变化并给出可验证的下一步。"

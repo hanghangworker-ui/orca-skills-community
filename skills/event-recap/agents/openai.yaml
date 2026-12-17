@@ -1,0 +1,4 @@
+interface:
+  display_name: "活动回顾"
+  short_description: "按活动和授权整理逐字稿、作品与照片，交付可校对的公众号回顾稿和素材表。"
+  default_prompt: "使用 $event-recap 把这场活动的材料整理成作品回顾，标出素材位置和待核事实，先给一组样稿。"

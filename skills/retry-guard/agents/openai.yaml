@@ -1,0 +1,4 @@
+interface:
+  display_name: "重复失败提醒"
+  short_description: "先验一条再批量执行，遇到重复错误及时停下并保留已有成果。"
+  default_prompt: "使用 $retry-guard 核对这批任务的首条结果，区分重复失败、附加告警和正常等待。"

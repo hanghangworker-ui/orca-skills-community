@@ -1,0 +1,4 @@
+interface:
+  display_name: "学习与实战训练"
+  short_description: "为新工具、专业知识、语言或某项工作技能设计练习、诊断薄弱点和复测。单纯解释概念无需完整训练计划。"
+  default_prompt: "用 $learning-practice 根据我现在的水平设计一个短练习并安排复测。"

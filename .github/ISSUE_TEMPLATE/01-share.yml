@@ -1,0 +1,43 @@
+name: 分享一个技能或方法
+description: 写一件重复做的事，给一条例子。没有代码也欢迎。
+title: "[分享] "
+body:
+  - type: markdown
+    attributes:
+      value: 内容对全网公开。只用虚构示例，不上传真实文件、账号、链接凭据或聊天截图。
+  - type: textarea
+    id: situation
+    attributes:
+      label: 你想让助手帮忙做哪件事？
+      placeholder: 例如每次活动结束都要把作品和图片一一对上。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 哪一步最管用？
+      placeholder: 可以只写一个判断，或者列出几步做法。
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 给一条虚构输入和期待结果
+      placeholder: 两个作品重名，但只有 B 组有照片授权。应只匹配 B 组。
+    validations:
+      required: true
+  - type: textarea
+    id: limit
+    attributes:
+      label: 哪些情况不适用？需要什么工具或权限？
+  - type: input
+    id: source
+    attributes:
+      label: 公开来源和许可（如有）
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: 公开投稿前确认
+      options:
+        - label: 我有权公开这些内容，已去除真实隐私，同意原创部分按仓库 MIT 许可共享。
+          required: true

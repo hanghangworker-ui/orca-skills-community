@@ -1,0 +1,4 @@
+interface:
+  display_name: "需求与验收设计"
+  short_description: "把需求拆成可验收的改动，或将截图和用户反馈去重、分流并整理为研发单。"
+  default_prompt: "用 $product-brief 把这批反馈整理成研发单草稿，合并追问，区分现象和推测，列出复现步骤和验收条件。"

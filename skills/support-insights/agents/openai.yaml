@@ -1,0 +1,4 @@
+interface:
+  display_name: "客服工单复盘"
+  short_description: "批量复盘电商客服、售后工单、差评或聊天记录，找高频原因、漏答、升级和知识库缺口。单条回复无需整批分析。"
+  default_prompt: "用 $support-insights 从这些工单提炼最急需改进的两件事。"

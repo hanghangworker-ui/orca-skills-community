@@ -1,0 +1,4 @@
+interface:
+  display_name: "不可逆操作确认"
+  short_description: "在难以撤回的操作前核实对象和影响，明确确认范围与停止条件"
+  default_prompt: "用 $irreversible-check 核对这次操作的实际影响和恢复方式，需要确认时停在预览。"

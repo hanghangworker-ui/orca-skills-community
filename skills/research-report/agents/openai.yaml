@@ -1,0 +1,4 @@
+interface:
+  display_name: "多源调研与核查"
+  short_description: "需要可追溯来源、冲突证据核查和结论边界的行业调研、专题报告或事实核验"
+  default_prompt: "用 $research-report 核对这项市场说法，给我原始出处、反证和可以写进报告的结论。"

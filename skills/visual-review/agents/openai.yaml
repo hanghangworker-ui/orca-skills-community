@@ -1,0 +1,4 @@
+interface:
+  display_name: "视觉审美评审"
+  short_description: "审看中英文版式、画面焦点、品牌和动效，比较方向并验证改前改后效果"
+  default_prompt: "用 $visual-review 看这份作品，告诉我第一眼看到什么，把最值得改的地方列出来，并说明怎么验。"

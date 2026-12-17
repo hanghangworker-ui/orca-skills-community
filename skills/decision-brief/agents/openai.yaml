@@ -1,0 +1,4 @@
+interface:
+  display_name: "五选一决策"
+  short_description: "提供五个实质不同的方案，比较收益、投入、风险、验证办法并给出首选"
+  default_prompt: "用 $decision-brief 给我五个有区别的方案，先说推荐哪个、为什么，以及什么条件下会换选择。"

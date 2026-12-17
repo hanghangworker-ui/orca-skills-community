@@ -1,0 +1,60 @@
+{
+  "event": "bridge-day",
+  "channel": "official-post",
+  "items": [
+    {
+      "event": "bridge-day",
+      "channel": "official-post",
+      "kind": "fact",
+      "id": "F1",
+      "source": "试车记录 00:32–00:55",
+      "verified": true,
+      "rights": "approved",
+      "slot": "开头"
+    },
+    {
+      "event": "bridge-day",
+      "channel": "official-post",
+      "kind": "photo",
+      "id": "M1",
+      "source": "选片表 01",
+      "verified": true,
+      "rights": "approved",
+      "slot": "作品卡后",
+      "faces": "none",
+      "selected": true
+    },
+    {
+      "event": "bridge-day",
+      "channel": "official-post",
+      "kind": "photo",
+      "id": "M2",
+      "source": "合照 02",
+      "verified": true,
+      "rights": "pending",
+      "slot": "作品卡后",
+      "faces": "unknown",
+      "selected": true
+    },
+    {
+      "event": "other-day",
+      "channel": "official-post",
+      "kind": "fact",
+      "id": "N3",
+      "source": "另一场记录",
+      "verified": true,
+      "rights": "approved",
+      "slot": "开头"
+    },
+    {
+      "event": "bridge-day",
+      "channel": "official-post",
+      "kind": "quote",
+      "id": "Q4",
+      "source": "02:01",
+      "verified": false,
+      "rights": "pending",
+      "slot": "开头"
+    }
+  ]
+}

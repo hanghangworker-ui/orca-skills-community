@@ -1,0 +1,4 @@
+interface:
+  display_name: "多平台内容策划"
+  short_description: "把一个选题、产品或素材改写成抖音、小红书、公众号、B 站或 X 的内容组合，或规划选题实验。单次剪辑和单张图直接使用制作技能。"
+  default_prompt: "用 $content-campaign 把选题改写成抖音脚本和小红书图文。"
